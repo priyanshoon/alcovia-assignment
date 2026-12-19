@@ -7,6 +7,6 @@ pkgs.mkShell {
     ];
 
     shellHook = ''
-        in the nix shell env
+        echo "in the nix shell env"
     '';
 }
