@@ -26,8 +26,8 @@ func createServer(st *store.Store) *http.Server {
 		fmt.Fprintf(w, "ok")
 	})
 	mux.HandleFunc("/tools", api.CatalogHandler(registry))
-	mux.Handle("/tools/", api.NewDispatcher(st))
 	mux.HandleFunc("/reset", api.ResetHandler(st))
+	mux.Handle("/tools/", api.NewDispatcher(st))
 
 	return &http.Server{
 		Addr:    ":8080",
@@ -83,7 +83,7 @@ func main() {
 	}
 
 	server := createServer(st)
-	if err := runServer(context.Background(), server, 3*time.Second); err != nil {
+	if err := runServer(context.Background(), server, 30*time.Second); err != nil {
 		log.Fatalf("Server error: %v", err)
 	}
 }
