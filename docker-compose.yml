@@ -1,0 +1,21 @@
+services:
+  alcovia-tools:
+    build: .
+    image: alcovia-tools:latest
+    ports:
+      - "8080:8080"
+    environment:
+      ALCOVIA_DATA_DIR: /app/data
+      ALCOVIA_ACTIONS_LOG: /app/log/actions_log.jsonl
+    volumes:
+      - actions-log:/app/log
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  actions-log:
